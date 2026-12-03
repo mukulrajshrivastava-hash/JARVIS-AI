@@ -17,14 +17,14 @@ jobs:
 
       - name: Unpack uploaded ZIP automatically
         run: |
-          ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" -printf "%T@ %p\n" | sort -n | tail -n 1 | cut -d' ' -f2-)
+          ZIP_FILE=$(find . -maxdepth 3 -name "*.zip" | sort -V | tail -n 1)
           if [ -n "$ZIP_FILE" ]; then
-            echo "Extracting latest ZIP: $ZIP_FILE"
+            echo "Extracting ZIP: $ZIP_FILE"
             rm -rf _unpacked
             unzip -oq "$ZIP_FILE" -d _unpacked
             GRADLE_ROOT=$(find _unpacked -name "settings.gradle.kts" -exec dirname {} \; | head -n 1)
             if [ -n "$GRADLE_ROOT" ]; then
-              cp -rf "$GRADLE_ROOT"/* .
+              cp -rf "$GRADLE_ROOT"/. .
             fi
             rm -rf _unpacked
           fi
